@@ -1,0 +1,40 @@
+{
+  "name": "@raven-studio/xrechnung-check",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action and Node.js CLI for validating German XRechnung 3.0.2 & ZUGFeRD 2.6 XML invoices offline (BMF 15.10.2025 split) with optional live KoSIT 1.6.3 verification.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://euinvoicecheck.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raven-studio/xrechnung-check-action.git"
+  },
+  "bugs": {
+    "url": "https://github.com/raven-studio/xrechnung-check-action/issues"
+  },
+  "keywords": [
+    "xrechnung",
+    "zugferd",
+    "e-rechnung",
+    "en16931",
+    "kosit",
+    "github-action",
+    "einvoicing",
+    "germany",
+    "bmf",
+    "ubl",
+    "cii"
+  ],
+  "bin": {
+    "xrechnung-check": "./bin/xrechnung-check.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

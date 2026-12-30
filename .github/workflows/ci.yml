@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Dogfood composite GitHub Action on valid samples
+        id: valid_check
+        uses: ./
+        with:
+          files: |
+            samples/valid-xrechnung-3.0.2-ubl.xml
+            samples/valid-zugferd-2.6-cii.xml
+          engine: offline
+          fail-on: any
+
+      - name: Verify action outputs for valid samples
+        run: |
+          test "${{ steps.valid_check.outputs.valid }}" = "true"
+          test "${{ steps.valid_check.outputs.bmf-compliant }}" = "true"
+          test "${{ steps.valid_check.outputs.total-files }}" = "2"
+
+      - name: Dogfood BMF format-only gate on business_rule error sample
+        id: bmf_check
+        uses: ./
+        with:
+          files: samples/invalid-business-rules-xrechnung.xml
+          engine: offline
+          fail-on: format-fatal
+          lang: de
+
+      - name: Verify BMF classification outputs
+        run: |
+          test "${{ steps.bmf_check.outputs.valid }}" = "false"
+          test "${{ steps.bmf_check.outputs.bmf-compliant }}" = "true"
+          test "${{ steps.bmf_check.outputs.format-fatal-count }}" = "0"
+          test "${{ steps.bmf_check.outputs.business-rule-count }}" -gt 0

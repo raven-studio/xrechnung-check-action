@@ -1,0 +1,70 @@
+name: "XRechnung & ZUGFeRD Invoice Check"
+description: "Validate German XRechnung 3.0.2 & ZUGFeRD 2.6 XML invoices in CI (offline BMF 15.10.2025 split + optional KoSIT 1.6.3 API)"
+author: "Raven Studio"
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  files:
+    description: "Whitespace- or newline-separated XML file paths or directories to validate."
+    required: true
+  engine:
+    description: "Validation engine: 'offline' (zero-upload local EN 16931 / German CIUS checks) or 'kosit' (official KoSIT 1.6.3 via api.euinvoicecheck.com)."
+    required: false
+    default: "offline"
+  api-key:
+    description: "Optional API key sent as X-API-Key header when engine is 'kosit'."
+    required: false
+    default: ""
+  api-url:
+    description: "Validation endpoint URL when engine is 'kosit'."
+    required: false
+    default: "https://api.euinvoicecheck.com/v1/validate"
+  fail-on:
+    description: "Exit policy: 'any' (fail on format_fatal or business_rule errors), 'format-fatal' (BMF 15.10.2025 format-only gate), or 'never'."
+    required: false
+    default: "any"
+  lang:
+    description: "Diagnostic output language: 'en' or 'de'."
+    required: false
+    default: "en"
+
+outputs:
+  valid:
+    description: "'true' if all checked invoices have zero format_fatal and zero business_rule errors."
+    value: ${{ steps.check.outputs.valid }}
+  bmf-compliant:
+    description: "'true' if all checked invoices have zero format_fatal errors under BMF 15.10.2025."
+    value: ${{ steps.check.outputs.bmf_compliant }}
+  total-files:
+    description: "Total number of XML invoice files checked."
+    value: ${{ steps.check.outputs.total_files }}
+  format-fatal-count:
+    description: "Total format_fatal errors across all checked files."
+    value: ${{ steps.check.outputs.format_fatal_count }}
+  business-rule-count:
+    description: "Total business_rule errors across all checked files."
+    value: ${{ steps.check.outputs.business_rule_count }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_ENGINE: ${{ inputs.engine }}
+        INPUT_API_KEY: ${{ inputs.api-key }}
+        INPUT_API_URL: ${{ inputs.api-url }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_LANG: ${{ inputs.lang }}
+      run: |
+        ARGS=(--format github --engine "$INPUT_ENGINE" --fail-on "$INPUT_FAIL_ON" --lang "$INPUT_LANG" --api-url "$INPUT_API_URL")
+        if [ -n "$INPUT_API_KEY" ]; then
+          ARGS+=(--api-key "$INPUT_API_KEY")
+        fi
+        while IFS= read -r token; do
+          [ -n "$token" ] && ARGS+=("$token")
+        done < <(printf '%s\n' "$INPUT_FILES" | tr ' \t' '\n')
+        node "${{ github.action_path }}/bin/xrechnung-check.mjs" "${ARGS[@]}"
