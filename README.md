@@ -97,9 +97,10 @@ node bin/xrechnung-check.mjs --format json samples/valid-zugferd-2.6-cii.xml
 - **Format-Fatal (`format_fatal`)**: `FMT-EMPTY`, `FMT-XML-SYNTAX`, `FMT-UNSUPPORTED-ROOT`, `BR-01` (`BT-24`), `ZF-2.6-MINIMUM` (rejects MINIMUM / BASIC WL profiles), `BR-02` (`BT-1`), `BR-03` (`BT-2` date format & calendar validity), `BR-05` (`BT-5` ISO 4217 currency).
 - **Business-Rule (`business_rule`)**: `BR-06` (seller name), `BR-07` (buyer name), `BR-12` (monetary totals), `BR-CO-15` (`BT-109 + BT-110 = BT-112`), `BR-DE-15` (`BT-10` Buyer Reference / Leitweg-ID), `BR-DE-1` (`BG-16` payment instructions & IBAN), `BR-DE-2` (`BG-6` seller contact), `BR-DE-16` (seller VAT / tax ID).
 
-### Interactive Validator & Error Fix Guides
+### Interactive Validator, 2027 Mandate Guide & Error Catalog
 
 - **Free Browser-Local & KoSIT 1.6.3 Web Validator:** [euinvoicecheck.com](https://euinvoicecheck.com)
+- **Germany 2027 B2B E-Invoicing Mandate Guide (BMF 15.10.2025):** [euinvoicecheck.com/mandate-2027](https://euinvoicecheck.com/mandate-2027)
 - **EN 16931 / XRechnung Error Code Reference (EN):** [euinvoicecheck.com/errors](https://euinvoicecheck.com/errors)
 - **100-VAT GoBD Batch Verification API:** [euinvoicecheck.com/vat](https://euinvoicecheck.com/vat)
 
@@ -131,6 +132,7 @@ Standardmäßig prüft `xrechnung-check-action` **komplett offline ohne externe 
 ### Nützliche Ressourcen
 
 - **Kostenloser Browser-Validator & KoSIT-1.6.3-Prüfung:** [euinvoicecheck.com](https://euinvoicecheck.com)
+- **E-Rechnungspflicht 2027 Leitfaden (BMF 15.10.2025):** [euinvoicecheck.com/de/mandate-2027](https://euinvoicecheck.com/de/mandate-2027)
 - **Fehlercode-Handbuch (BR-DE-1, BR-DE-15, BR-CO-15 u. a. auf Deutsch):** [euinvoicecheck.com/de/errors](https://euinvoicecheck.com/de/errors)
 - **USt-IdNr.-Massenprüfung (GoBD-Nachweis):** [euinvoicecheck.com/de/vat](https://euinvoicecheck.com/de/vat)
 
